@@ -15,8 +15,12 @@
     --line: rgba(255,255,255,.12);
     --line-gold: rgba(200,169,107,.35);
     --shadow: 0 30px 80px rgba(0,0,0,.35);
-    --serif: "Playfair Display", Georgia, serif;
-    --sans: "Prompt", "DM Sans", Arial, sans-serif;
+    --heading-th: "Bai Jamjuree", "Tahoma", sans-serif;
+    --body-th: "Sarabun", "TH Sarabun New", "Tahoma", sans-serif;
+    --heading-en: "Bai Jamjuree", "Manrope", Arial, sans-serif;
+    --body-en: "Manrope", "Bai Jamjuree", Arial, sans-serif;
+    --serif: var(--heading-th);
+    --sans: var(--body-th);
     --content: 1320px;
 }
 
@@ -1930,5 +1934,198 @@ html[data-language="en"] .lang-en {
         align-items: flex-start;
         flex-direction: column;
         gap: 12px;
+    }
+}
+
+
+/* =========================================================
+   Unified bilingual typography — 2026 refresh
+   Thai: Bai Jamjuree headings + Sarabun body
+   English: Bai Jamjuree headings + Manrope body
+   ========================================================= */
+
+html,
+body {
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: var(--body-th);
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+html[data-language="en"] body,
+html[data-language="en"] button,
+html[data-language="en"] input,
+html[data-language="en"] textarea,
+html[data-language="en"] select {
+    font-family: var(--body-en);
+}
+
+/* One heading family throughout the public website. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.brand-copy strong,
+.brand-mark,
+.loader-mark,
+.testimonial-section blockquote,
+.review-card blockquote,
+.menu-note p,
+.stat strong,
+.rating-block > strong,
+.intro-number,
+.section-index,
+.menu-card-topline strong,
+.empty-state > span,
+.review-avatar {
+    font-family: var(--heading-th);
+    font-style: normal;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+html[data-language="en"] h1,
+html[data-language="en"] h2,
+html[data-language="en"] h3,
+html[data-language="en"] h4,
+html[data-language="en"] h5,
+html[data-language="en"] h6,
+html[data-language="en"] .brand-copy strong,
+html[data-language="en"] .brand-mark,
+html[data-language="en"] .loader-mark,
+html[data-language="en"] .testimonial-section blockquote,
+html[data-language="en"] .review-card blockquote,
+html[data-language="en"] .menu-note p,
+html[data-language="en"] .stat strong,
+html[data-language="en"] .rating-block > strong,
+html[data-language="en"] .intro-number,
+html[data-language="en"] .section-index,
+html[data-language="en"] .menu-card-topline strong,
+html[data-language="en"] .empty-state > span,
+html[data-language="en"] .review-avatar {
+    font-family: var(--heading-en);
+}
+
+/* Thai typography: clean, modern, no decorative Chinese-like forms. */
+html[data-language="th"] body {
+    font-size: 17px;
+    line-height: 1.78;
+}
+
+html[data-language="th"] h1,
+html[data-language="th"] h2,
+html[data-language="th"] h3,
+html[data-language="th"] h4,
+html[data-language="th"] h5,
+html[data-language="th"] h6 {
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+}
+
+html[data-language="th"] .hero-content h1 {
+    letter-spacing: -0.04em;
+    line-height: 1.06;
+}
+
+html[data-language="th"] .eyebrow,
+html[data-language="th"] .main-nav a,
+html[data-language="th"] .button,
+html[data-language="th"] .stat span,
+html[data-language="th"] .testimonial-author,
+html[data-language="th"] label {
+    letter-spacing: 0.04em;
+}
+
+/* English typography: matching proportions and correctly sized numerals. */
+html[data-language="en"] body {
+    font-size: 16px;
+    line-height: 1.72;
+}
+
+html[data-language="en"] h1,
+html[data-language="en"] h2,
+html[data-language="en"] h3,
+html[data-language="en"] h4,
+html[data-language="en"] h5,
+html[data-language="en"] h6 {
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+}
+
+html[data-language="en"] .hero-content h1 {
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+}
+
+/* Numerals use lining figures so height aligns with Latin capitals. */
+.stat strong,
+.rating-block > strong,
+.menu-card-topline strong,
+input[type="date"],
+input[type="time"],
+input[type="number"],
+.footer-column p,
+.hero-meta,
+.reservation-summary,
+.booking-details {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+html[data-language="en"] .stat strong,
+html[data-language="en"] .rating-block > strong,
+html[data-language="en"] .menu-card-topline strong,
+html[data-language="en"] input[type="date"],
+html[data-language="en"] input[type="time"],
+html[data-language="en"] input[type="number"] {
+    font-family: var(--body-en);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+}
+
+/* Prevent overly tight Thai vowel/mark rendering at small sizes. */
+.main-nav a,
+.button,
+.eyebrow,
+.footer-column,
+.form-group,
+.flash-message,
+.menu-card p,
+.signature-card-content p,
+.review-card small {
+    line-height: 1.55;
+}
+
+html[data-language="th"] .main-nav a,
+html[data-language="th"] .button,
+html[data-language="th"] .eyebrow,
+html[data-language="th"] .footer-column,
+html[data-language="th"] .form-group,
+html[data-language="th"] .flash-message,
+html[data-language="th"] .menu-card p,
+html[data-language="th"] .signature-card-content p,
+html[data-language="th"] .review-card small {
+    line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+    html[data-language="th"] body {
+        font-size: 16px;
+    }
+
+    html[data-language="th"] .hero-content h1,
+    html[data-language="th"] .page-hero h1 {
+        line-height: 1.12;
     }
 }
