@@ -148,6 +148,16 @@ def inject_restaurant_setting():
     }
 
 
+@app.after_request
+def disable_html_cache(response):
+    """Ensure public/admin HTML reflects database changes immediately."""
+    if response.mimetype == "text/html":
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
+
+
 # =====================================
 # Public routes
 # =====================================

@@ -48,7 +48,7 @@
 
             <div class="menu-card-image">
                 {% if item.image %}
-                <img src="{{ url_for('static', filename='uploads/menu/' + item.image) }}"
+                <img src="{{ url_for('uploaded_menu_image', filename=item.image) }}"
                      alt="{{ item.name_th or item.name_en }}"
                      loading="lazy">
                 {% else %}

@@ -35,7 +35,7 @@
         <a class="brand" href="/" aria-label="Stone Craft home">
             <span class="brand-mark">SC</span>
             <span class="brand-copy">
-                <strong>Stone Craft</strong>
+                <strong>{{ restaurant_setting.restaurant_name or "Stone Craft Cafe & Bistro" }}</strong>
                 <small>Cafe & Bistro</small>
             </span>
         </a>
@@ -115,27 +115,28 @@
 
         <div class="footer-column">
             <h3 data-th="ติดต่อ" data-en="Contact">ติดต่อ</h3>
-            <a href="tel:+66000000000">+66 00 000 0000</a>
-            <a href="mailto:hello@stonecraftcafe.com">hello@stonecraftcafe.com</a>
-            <p data-th="กรุงเทพมหานคร ประเทศไทย"
-               data-en="Bangkok, Thailand">
-                กรุงเทพมหานคร ประเทศไทย
+            {% if restaurant_setting.phone %}<a href="tel:{{ restaurant_setting.phone|replace(' ', '') }}">{{ restaurant_setting.phone }}</a>{% endif %}
+            {% if restaurant_setting.email %}<a href="mailto:{{ restaurant_setting.email }}">{{ restaurant_setting.email }}</a>{% endif %}
+            <p>
+                <span class="lang-th">{{ restaurant_setting.address_th or 'กรุงเทพมหานคร ประเทศไทย' }}</span>
+                <span class="lang-en">{{ restaurant_setting.address_en or 'Bangkok, Thailand' }}</span>
             </p>
         </div>
 
         <div class="footer-column">
             <h3 data-th="ติดตามเรา" data-en="Follow">ติดตามเรา</h3>
             <div class="social-links">
-                <a href="#" aria-label="Facebook">Facebook</a>
-                <a href="#" aria-label="Instagram">Instagram</a>
-                <a href="#" aria-label="TikTok">TikTok</a>
-                <a href="#" aria-label="GrabFood">GrabFood</a>
+                {% if restaurant_setting.facebook_url %}<a href="{{ restaurant_setting.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>{% endif %}
+                {% if restaurant_setting.instagram_url %}<a href="{{ restaurant_setting.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>{% endif %}
+                {% if restaurant_setting.tiktok_url %}<a href="{{ restaurant_setting.tiktok_url }}" target="_blank" rel="noopener" aria-label="TikTok">TikTok</a>{% endif %}
+                {% if restaurant_setting.line_url %}<a href="{{ restaurant_setting.line_url }}" target="_blank" rel="noopener" aria-label="LINE">LINE</a>{% endif %}
+                {% if restaurant_setting.grab_url %}<a href="{{ restaurant_setting.grab_url }}" target="_blank" rel="noopener" aria-label="GrabFood">GrabFood</a>{% endif %}
             </div>
         </div>
     </div>
 
     <div class="footer-bottom">
-        <p>© <span id="currentYear"></span> Stone Craft Cafe & Bistro</p>
+        <p>© <span id="currentYear"></span> {{ restaurant_setting.restaurant_name or "Stone Craft Cafe & Bistro" }}</p>
         <a href="/admin/login" data-th="เข้าสู่ระบบผู้ดูแล" data-en="Admin login">
             เข้าสู่ระบบผู้ดูแล
         </a>

@@ -93,45 +93,35 @@
     </div>
 
     <div class="signature-grid section-shell">
-        <article class="signature-card signature-card-large reveal">
-            <img src="{{ url_for('static', filename='images/menu1.jpg') }}"
-                 alt="Premium steak"
-                 onerror="this.src='https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1400&q=85'">
+        {% for item in featured_menu %}
+        <article class="signature-card {% if loop.first %}signature-card-large{% endif %} reveal">
+            {% if item.image %}
+            <img src="{{ url_for('uploaded_menu_image', filename=item.image) }}"
+                 alt="{{ item.name_th or item.name_en }}" loading="lazy">
+            {% else %}
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1400&q=85"
+                 alt="{{ item.name_th or item.name_en }}" loading="lazy">
+            {% endif %}
             <div class="card-shade"></div>
             <div class="signature-card-content">
-                <span>01 / MAIN</span>
-                <h3>Charcoal Ribeye</h3>
-                <p data-th="ริบอายย่างถ่าน ซอสไวน์แดง และผักตามฤดูกาล"
-                   data-en="Charcoal-grilled ribeye, red wine jus, seasonal greens.">
-                    ริบอายย่างถ่าน ซอสไวน์แดง และผักตามฤดูกาล
+                <span>{{ '%02d'|format(loop.index) }} / {{ item.category or 'SIGNATURE' }}</span>
+                <h3>
+                    <span class="lang-th">{{ item.name_th }}</span>
+                    <span class="lang-en">{{ item.name_en }}</span>
+                </h3>
+                <p>
+                    <span class="lang-th">{{ item.description_th or '' }}</span>
+                    <span class="lang-en">{{ item.description_en or '' }}</span>
                 </p>
-                <strong>฿ 690</strong>
+                <strong>฿ {{ '%.0f'|format(item.price) }}</strong>
             </div>
         </article>
-
-        <article class="signature-card reveal">
-            <img src="{{ url_for('static', filename='images/menu2.jpg') }}"
-                 alt="Craft burger"
-                 onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85'">
-            <div class="card-shade"></div>
-            <div class="signature-card-content">
-                <span>02 / BISTRO</span>
-                <h3>Stone Craft Burger</h3>
-                <strong>฿ 320</strong>
-            </div>
-        </article>
-
-        <article class="signature-card reveal">
-            <img src="{{ url_for('static', filename='images/menu3.jpg') }}"
-                 alt="Signature coffee"
-                 onerror="this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85'">
-            <div class="card-shade"></div>
-            <div class="signature-card-content">
-                <span>03 / COFFEE</span>
-                <h3>Stone Cream Latte</h3>
-                <strong>฿ 150</strong>
-            </div>
-        </article>
+        {% else %}
+        <div class="empty-state reveal">
+            <h3 data-th="ยังไม่มีเมนูแนะนำ" data-en="No featured menu yet.">ยังไม่มีเมนูแนะนำ</h3>
+            <p data-th="เพิ่มเมนูที่เปิดขายจากหน้าแอดมิน แล้วข้อมูลจะปรากฏตรงนี้" data-en="Add available menu items in admin and they will appear here.">เพิ่มเมนูที่เปิดขายจากหน้าแอดมิน แล้วข้อมูลจะปรากฏตรงนี้</p>
+        </div>
+        {% endfor %}
     </div>
 </section>
 
