@@ -31,10 +31,10 @@
         {% for image in gallery_items %}
         <button class="gallery-item reveal"
                 type="button"
-                data-lightbox="{{ url_for('uploaded_gallery_image', filename=image.image) }}"
+                data-lightbox="{{ image_url(image.image, 'gallery') }}"
                 aria-label="{{ image.title_th or image.title_en or 'Gallery image' }}">
 
-            <img src="{{ url_for('uploaded_gallery_image', filename=image.image) }}"
+            <img src="{{ image_url(image.image, 'gallery') }}"
                  alt="{{ image.title_th or image.title_en or 'Stone Craft gallery' }}"
                  loading="lazy">
 

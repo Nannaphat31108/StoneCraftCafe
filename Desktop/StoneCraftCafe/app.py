@@ -2,7 +2,6 @@ import os
 from datetime import datetime
 from functools import wraps
 from pathlib import Path
-from uuid import uuid4
 
 from flask import (
     Flask,
@@ -21,7 +20,6 @@ from flask_login import (
     login_user,
     logout_user
 )
-from werkzeug.utils import secure_filename
 
 from config import Config
 from models import db
@@ -31,6 +29,7 @@ from models.reservation import Reservation
 from models.review import Review
 from models.setting import RestaurantSetting
 from models.user import User
+from storage import delete_image, save_image
 
 
 app = Flask(__name__)
@@ -49,85 +48,16 @@ BASE_DIR = Path(__file__).resolve().parent
 MENU_UPLOAD_FOLDER = BASE_DIR / "uploads" / "menu"
 GALLERY_UPLOAD_FOLDER = BASE_DIR / "uploads" / "gallery"
 
-ALLOWED_IMAGE_EXTENSIONS = {
-    "png",
-    "jpg",
-    "jpeg",
-    "webp"
-}
-
-MENU_UPLOAD_FOLDER.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-GALLERY_UPLOAD_FOLDER.mkdir(
-    parents=True,
-    exist_ok=True
-)
 
 
-@login_manager.user_loader
-def load_user(user_id):
-    return db.session.get(User, int(user_id))
-
-
-def admin_required(view_function):
-    @wraps(view_function)
-    @login_required
-    def decorated_view(*args, **kwargs):
-        if current_user.role != "admin":
-            abort(403)
-
-        return view_function(*args, **kwargs)
-
-    return decorated_view
-
-
-def allowed_image(filename):
-    return (
-        "." in filename
-        and filename.rsplit(".", 1)[1].lower()
-        in ALLOWED_IMAGE_EXTENSIONS
-    )
-
-
-def save_uploaded_image(file, upload_folder):
-    if not file or not file.filename:
+def image_url(value, image_type="menu"):
+    """Return a Cloudinary URL or a local development upload URL."""
+    if not value:
         return None
-
-    if not allowed_image(file.filename):
-        raise ValueError(
-            "รองรับเฉพาะ PNG, JPG, JPEG และ WEBP"
-        )
-
-    safe_name = secure_filename(file.filename)
-
-    extension = safe_name.rsplit(".", 1)[1].lower()
-
-    unique_name = f"{uuid4().hex}.{extension}"
-
-    destination = upload_folder / unique_name
-
-    file.save(destination)
-
-    return unique_name
-
-
-def delete_uploaded_image(filename, upload_folder):
-    if not filename:
-        return
-
-    file_path = upload_folder / filename
-
-    try:
-        if file_path.is_file():
-            file_path.unlink()
-    except OSError:
-        app.logger.exception(
-            "ไม่สามารถลบไฟล์ %s",
-            file_path
-        )
+    if value.startswith(("https://", "http://")):
+        return value
+    endpoint = "uploaded_gallery_image" if image_type == "gallery" else "uploaded_menu_image"
+    return url_for(endpoint, filename=value)
 
 
 def get_restaurant_setting():
@@ -144,7 +74,8 @@ def get_restaurant_setting():
 @app.context_processor
 def inject_restaurant_setting():
     return {
-        "restaurant_setting": get_restaurant_setting()
+        "restaurant_setting": get_restaurant_setting(),
+        "image_url": image_url
     }
 
 
@@ -543,9 +474,10 @@ def admin_menu():
 def admin_menu_add():
     if request.method == "POST":
         try:
-            image_name = save_uploaded_image(
+            image_name = save_image(
                 request.files.get("image"),
-                MENU_UPLOAD_FOLDER
+                MENU_UPLOAD_FOLDER,
+                "menu"
             )
 
             item = MenuItem(
@@ -635,12 +567,13 @@ def admin_menu_edit(item_id):
             )
 
             if uploaded_file and uploaded_file.filename:
-                new_image = save_uploaded_image(
+                new_image = save_image(
                     uploaded_file,
-                    MENU_UPLOAD_FOLDER
+                    MENU_UPLOAD_FOLDER,
+                    "menu"
                 )
 
-                delete_uploaded_image(
+                delete_image(
                     item.image,
                     MENU_UPLOAD_FOLDER
                 )
@@ -710,7 +643,7 @@ def admin_menu_delete(item_id):
         item_id
     )
 
-    delete_uploaded_image(
+    delete_image(
         item.image,
         MENU_UPLOAD_FOLDER
     )
@@ -880,9 +813,10 @@ def admin_review_delete(review_id):
 def admin_gallery():
     if request.method == "POST":
         try:
-            image_name = save_uploaded_image(
+            image_name = save_image(
                 request.files.get("image"),
-                GALLERY_UPLOAD_FOLDER
+                GALLERY_UPLOAD_FOLDER,
+                "gallery"
             )
 
             if image_name is None:
@@ -938,7 +872,7 @@ def admin_gallery_delete(gallery_id):
         gallery_id
     )
 
-    delete_uploaded_image(
+    delete_image(
         gallery_item.image,
         GALLERY_UPLOAD_FOLDER
     )
@@ -1070,6 +1004,9 @@ def initialize_database():
             )
 
 
+# Gunicorn imports this module, so initialize tables/admin at startup too.
+initialize_database()
+
+
 if __name__ == "__main__":
-    initialize_database()
     app.run(debug=True)

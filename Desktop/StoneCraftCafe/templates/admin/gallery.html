@@ -66,10 +66,7 @@
     <article class="admin-gallery-card">
 
         <img
-            src="{{ url_for(
-                'uploaded_gallery_image',
-                filename=image.image
-            ) }}"
+            src="{{ image_url(image.image, 'gallery') }}"
             alt="{{ image.title_th or image.title_en or 'Gallery image' }}"
         >
 

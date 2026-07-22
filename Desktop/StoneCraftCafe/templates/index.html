@@ -96,7 +96,7 @@
         {% for item in featured_menu %}
         <article class="signature-card {% if loop.first %}signature-card-large{% endif %} reveal">
             {% if item.image %}
-            <img src="{{ url_for('uploaded_menu_image', filename=item.image) }}"
+            <img src="{{ image_url(item.image, 'menu') }}"
                  alt="{{ item.name_th or item.name_en }}" loading="lazy">
             {% else %}
             <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1400&q=85"

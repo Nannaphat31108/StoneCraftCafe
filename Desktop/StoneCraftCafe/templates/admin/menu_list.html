@@ -40,10 +40,7 @@
                     {% if item.image %}
                     <img
                         class="table-image"
-                        src="{{ url_for(
-                            'uploaded_menu_image',
-                            filename=item.image
-                        ) }}"
+                        src="{{ image_url(item.image, 'menu') }}"
                         alt="{{ item.name_th }}"
                     >
                     {% else %}

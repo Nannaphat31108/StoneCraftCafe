@@ -153,10 +153,7 @@
     {% if item and item.image %}
     <img
         class="form-preview-image"
-        src="{{ url_for(
-            'uploaded_menu_image',
-            filename=item.image
-        ) }}"
+        src="{{ image_url(item.image, 'menu') }}"
         alt="{{ item.name_th }}"
     >
     {% endif %}
